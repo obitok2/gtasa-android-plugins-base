@@ -190,7 +190,61 @@ void DrawMusicTab(float scale) {
         music.SetLooping(g_bMusicLoop);
 }
 
+void ApplyCyberTheme() {
+    ImGuiStyle& style = ImGui::GetStyle();
+
+    style.WindowRounding = 10.0f;
+    style.ChildRounding = 8.0f;
+    style.FrameRounding = 6.0f;
+    style.PopupRounding = 8.0f;
+    style.ScrollbarRounding = 8.0f;
+    style.GrabRounding = 6.0f;
+    style.TabRounding = 6.0f;
+
+    style.WindowBorderSize = 1.5f;
+    style.FrameBorderSize = 1.0f;
+
+    style.WindowPadding = ImVec2(12.0f, 12.0f);
+    style.FramePadding = ImVec2(10.0f, 7.0f);
+    style.ItemSpacing = ImVec2(8.0f, 9.0f);
+
+    ImVec4* c = style.Colors;
+
+    c[ImGuiCol_Text]             = ImVec4(0.85f, 0.96f, 1.00f, 1.00f);
+    c[ImGuiCol_TextDisabled]     = ImVec4(0.40f, 0.52f, 0.58f, 1.00f);
+    c[ImGuiCol_WindowBg]         = ImVec4(0.025f, 0.035f, 0.065f, 0.96f);
+    c[ImGuiCol_ChildBg]          = ImVec4(0.035f, 0.055f, 0.085f, 0.95f);
+    c[ImGuiCol_PopupBg]          = ImVec4(0.035f, 0.045f, 0.075f, 0.98f);
+    c[ImGuiCol_Border]           = ImVec4(0.05f, 0.75f, 0.95f, 0.75f);
+
+    c[ImGuiCol_FrameBg]          = ImVec4(0.07f, 0.10f, 0.16f, 1.00f);
+    c[ImGuiCol_FrameBgHovered]   = ImVec4(0.05f, 0.35f, 0.48f, 1.00f);
+    c[ImGuiCol_FrameBgActive]    = ImVec4(0.04f, 0.48f, 0.62f, 1.00f);
+
+    c[ImGuiCol_TitleBg]          = ImVec4(0.025f, 0.045f, 0.08f, 1.00f);
+    c[ImGuiCol_TitleBgActive]    = ImVec4(0.035f, 0.13f, 0.20f, 1.00f);
+
+    c[ImGuiCol_Button]           = ImVec4(0.02f, 0.28f, 0.40f, 1.00f);
+    c[ImGuiCol_ButtonHovered]    = ImVec4(0.02f, 0.55f, 0.72f, 1.00f);
+    c[ImGuiCol_ButtonActive]     = ImVec4(0.05f, 0.75f, 0.95f, 1.00f);
+
+    c[ImGuiCol_Header]           = ImVec4(0.02f, 0.25f, 0.36f, 1.00f);
+    c[ImGuiCol_HeaderHovered]    = ImVec4(0.02f, 0.48f, 0.62f, 1.00f);
+    c[ImGuiCol_HeaderActive]     = ImVec4(0.02f, 0.65f, 0.82f, 1.00f);
+
+    c[ImGuiCol_CheckMark]        = ImVec4(0.10f, 0.95f, 1.00f, 1.00f);
+    c[ImGuiCol_SliderGrab]       = ImVec4(0.05f, 0.70f, 0.90f, 1.00f);
+    c[ImGuiCol_SliderGrabActive] = ImVec4(0.35f, 0.90f, 1.00f, 1.00f);
+}
+void DrawPlayerTab(float scale) {
+    ImGui::Text("NOVA // CYBER PLAYER");
+    ImGui::Separator();
+
+    ImGui::Text("Player Module");
+    ImGui::Text("NOVA module loaded.");
+}
 void DrawTrainerUI(float scale) {
+    ApplyCyberTheme();
     ImGui::SetNextWindowPos(ImVec2(RsGlobal.maximumWidth * 0.5f, RsGlobal.maximumHeight * 0.45f),
                             ImGuiCond_FirstUseEver, ImVec2(0.5f, 0.5f));
     ImGui::SetNextWindowSize(ImVec2(460.0f * scale, 340.0f * scale), ImGuiCond_FirstUseEver);
@@ -204,6 +258,7 @@ void DrawTrainerUI(float scale) {
                         {"Weather", DrawWeatherTab},
                         {"Teleport", DrawTeleportTab},
                         {"Music", DrawMusicTab}};
+                        {"Player", DrawPlayerTab},
             for (const auto &tab : tabs) {
                 if (ImGui::BeginTabItem(tab.label)) {
                     tab.draw(scale);
