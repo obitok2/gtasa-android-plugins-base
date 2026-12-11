@@ -110,7 +110,7 @@ void DrawLauncher(float scale) {
             ImGui::PopStyleColor(3);
             ImGui::PopStyleVar();
         } else {
-            pressed = ImGui::Button("MENU", size);
+            pressed = ImGui::Button("NOVA", size);
         }
         if (pressed)
             g_bMenuOpen = !g_bMenuOpen;
@@ -195,7 +195,7 @@ void DrawTrainerUI(float scale) {
                             ImGuiCond_FirstUseEver, ImVec2(0.5f, 0.5f));
     ImGui::SetNextWindowSize(ImVec2(460.0f * scale, 340.0f * scale), ImGuiCond_FirstUseEver);
 
-    if (ImGui::Begin("Simple Trainer###TrainerWindow", &g_bMenuOpen, ImGuiWindowFlags_NoCollapse)) {
+    if (ImGui::Begin("NOVA // CYBER MENU###TrainerWindow", &g_bMenuOpen, ImGuiWindowFlags_NoCollapse)) {
         if (ImGui::BeginTabBar("TrainerTabs")) {
             const struct {
                 const char *label;
@@ -234,7 +234,7 @@ void Draw() {
     // First spawn in-game. Drawn with ImGui instead of CSprite2d/CFont so it can use the custom font.
     if (!g_bLoadedMessageShown && Logic::IsPlayerReady()) {
         g_bLoadedMessageShown = true;
-        ShowTextBox("mod loaded!");
+        ShowTextBox("NOVA ONLINE!");
     }
 
     // A null font keeps ImGui's default font; size 0 keeps the size the backend set for this frame.
